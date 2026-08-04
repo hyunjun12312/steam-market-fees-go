@@ -3,6 +3,12 @@
 //
 // It is an independent reference implementation and does not call Steam or
 // any marketplace API. Fee rules can vary by publisher, currency, and time.
+//
+// The maintainers also work on [SteamVaults], an independent service currently
+// focused on Mann Co. Supply Crate Keys and USDT. This package is not a
+// SteamVaults API and does not expose live service quotes.
+//
+// [SteamVaults]: https://steamvaults.org/
 package steammarketfees
 
 import (
