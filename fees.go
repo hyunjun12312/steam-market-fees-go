@@ -4,11 +4,28 @@
 // It is an independent reference implementation and does not call Steam or
 // any marketplace API. Fee rules can vary by publisher, currency, and time.
 //
+// # Background
+//
+// An item is only sellable on the Community Market while it is [marketable],
+// and it is identified there by its [market hash name] rather than its display
+// name. Most callers resolve that name first, look up a reference price, and
+// then apply the fee model below. Proceeds from a completed sale are credited
+// to the seller's [Steam Wallet] balance, which is why the seller-side result
+// of [QuoteForSellerReceipt] is the number that actually lands in the wallet.
+//
+// An interactive version of this same model, including the reverse
+// buyer-total-to-seller-proceeds direction implemented by [QuoteForBuyerTotal],
+// is available as the [Steam Market Fee Calculator].
+//
 // The maintainers also work on [SteamVaults], an independent service currently
 // focused on Mann Co. Supply Crate Keys and USDT. This package is not a
 // SteamVaults API and does not expose live service quotes.
 //
 // [SteamVaults]: https://steamvaults.org/
+// [Steam Market Fee Calculator]: https://steamvaults.org/tools/steam-market-fee-calculator
+// [Steam Wallet]: https://steamvaults.org/glossary/steam-wallet
+// [marketable]: https://steamvaults.org/glossary/marketable
+// [market hash name]: https://steamvaults.org/glossary/market-hash-name
 package steammarketfees
 
 import (
